@@ -112,3 +112,28 @@ export function createApp({adminKey,origins,uploadDir=path.resolve(fileURLToPath
   res.status(status).json({success:false,message:status>=500?'Internal server error':status===400?'Invalid request':err.message});
  });return app;
 }
+const defaultApp = createApp({
+  clientOrigin: process.env.CLIENT_ORIGIN ?? "http://localhost:5173",
+  mongodbUri: process.env.MONGODB_URI,
+  jwtSecret: process.env.JWT_SECRET,
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "7d",
+  smtpHost: process.env.SMTP_HOST,
+  smtpPort: process.env.SMTP_PORT,
+  smtpUser: process.env.SMTP_USER,
+  smtpPass: process.env.SMTP_PASS,
+  smtpFrom: process.env.SMTP_FROM,
+  cloudinary: {
+    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+    apiKey: process.env.CLOUDINARY_API_KEY,
+    apiSecret: process.env.CLOUDINARY_API_SECRET,
+  },
+  paymob: {
+    apiKey: process.env.PAYMOB_API_KEY,
+    hmacSecret: process.env.PAYMOB_HMAC_SECRET,
+    iframeId: process.env.PAYMOB_IFRAME_ID,
+    integrationId: process.env.PAYMOB_INTEGRATION_ID,
+  },
+  uploadDir: process.env.UPLOAD_DIR ?? "/tmp/uploads",
+});
+
+export default defaultApp;
