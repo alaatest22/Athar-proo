@@ -26,7 +26,7 @@ app.use(cors({
     'Content-Type',
     'Authorization',
     'X-Admin-Key'
-  ],
+  ], 
   optionsSuccessStatus: 204
 }));; app.use('/uploads',express.static(uploadDir,{dotfiles:'deny',setHeaders(res){res.set('Cross-Origin-Resource-Policy','cross-origin');}}));
  app.use(express.json({limit:'32kb'}));
