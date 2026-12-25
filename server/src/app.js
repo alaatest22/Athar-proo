@@ -18,7 +18,17 @@ const fail=(status,message)=>Object.assign(new Error(message),{status});
 export function createApp({adminKey,origins,uploadDir=path.resolve(fileURLToPath(new URL('../uploads',import.meta.url)))}) {
  const app=express();
  app.disable('x-powered-by');app.use(helmet());
-app.use(cors({ origin: true, credentials: true })); app.use('/uploads',express.static(uploadDir,{dotfiles:'deny',setHeaders(res){res.set('Cross-Origin-Resource-Policy','cross-origin');}}));
+app.use(cors({
+  origin: origins,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'X-Admin-Key'
+  ],
+  optionsSuccessStatus: 204
+}));; app.use('/uploads',express.static(uploadDir,{dotfiles:'deny',setHeaders(res){res.set('Cross-Origin-Resource-Policy','cross-origin');}}));
  app.use(express.json({limit:'32kb'}));
  app.use('/api',rateLimit({windowMs:15*60*1000,limit:300,standardHeaders:'draft-8',legacyHeaders:false}));
  const admin=(req,res,next)=>{
